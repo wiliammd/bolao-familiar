@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4d38">
+  <title>Resultado · Bolão Mega da Virada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@420;550;650;750&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+  <div class="moldura">
+    <header class="topo">
+      <div>
+        <p class="marca">Depois do sorteio</p>
+        <h1>Resultado</h1>
+        <p class="lede">Cole o arquivo final uma vez. A página busca a Mega da Virada e mostra quem chegou mais perto.</p>
+      </div>
+      <nav class="nav-admin">
+        <a href="../fazerapostas/">Efetivar</a>
+      </nav>
+    </header>
+
+    <section class="cartao" id="painel-cola">
+      <label class="campo">Arquivo final
+        <textarea id="cola" class="cola" spellcheck="false" placeholder="Cole aqui o arquivo gerado em Efetivar apostas"></textarea>
+      </label>
+      <button type="button" class="botao primario" id="guardar">Guardar arquivo</button>
+      <div id="erros"></div>
+    </section>
+
+    <section class="cartao" id="painel-sorteio">
+      <div class="linha-botoes">
+        <h2>Mega da Virada</h2>
+        <button type="button" class="botao miudo" id="atualizar">Atualizar</button>
+      </div>
+      <p id="status-sorteio" class="nota">Consultando a Caixa…</p>
+      <div id="bolas" class="dezenas-oficiais"></div>
+      <div id="faixa" class="faixa"></div>
+    </section>
+
+    <section class="cartao" id="painel-simular">
+      <h2>Simular</h2>
+      <p class="nota">Enquanto o sorteio não sai, dá para testar com 6 dezenas. Isso não entra no ranking oficial.</p>
+      <label class="campo">Seis dezenas
+        <input id="simulacao" inputmode="numeric" placeholder="04 09 15 22 33 58">
+      </label>
+      <button type="button" class="botao" id="simular" style="margin-top:12px">Comparar simulação</button>
+      <p id="aviso-sim" class="aviso" role="status"></p>
+    </section>
+
+    <section class="cartao" id="painel-rank" hidden>
+      <div class="linha-botoes">
+        <h2 id="titulo-rank">Ranking</h2>
+        <button type="button" class="botao miudo" id="trocar">Trocar arquivo</button>
+      </div>
+      <div id="resumo" class="faixa"></div>
+      <div id="ranking" class="ranking"></div>
+    </section>
+  </div>
+  <script src="../js/formato.js"></script>
+  <script src="../js/resultado.js"></script>
+</body>
+</html>

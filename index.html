@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4d38">
+  <title>Bolão Mega da Virada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@420;550;650;750&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="moldura">
+    <header class="topo">
+      <div>
+        <p class="marca">Bolão entre a gente</p>
+        <h1>Mega da Virada</h1>
+        <p class="lede">Marque 10 jogos de 6 dezenas. No final, o texto abre no WhatsApp pronto para enviar.</p>
+      </div>
+    </header>
+
+    <section class="cartao">
+      <label class="campo">Seu nome
+        <input id="nome" autocomplete="name" maxlength="60" placeholder="Como você quer aparecer no bolão">
+      </label>
+      <div id="passos" class="passos"></div>
+    </section>
+
+    <section class="cartao">
+      <div class="cartela-head">
+        <h2 id="titulo-jogo">Jogo 01</h2>
+        <div class="botoes-jogo">
+          <button type="button" class="botao miudo" id="aleatorio">Aposta aleatória</button>
+          <button type="button" class="botao miudo" id="limpar-jogo">Limpar jogo</button>
+        </div>
+      </div>
+      <p class="nota">Toque em 6 dezenas, de 01 a 60. Toque de novo para tirar.</p>
+      <div id="escolhidas" class="escolhidas"></div>
+      <div id="grade" class="grade"></div>
+      <div class="acoes">
+        <button type="button" class="botao" id="anterior">Anterior</button>
+        <button type="button" class="botao" id="proximo">Próximo jogo</button>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <h2>Seus 10 jogos</h2>
+      <ol id="revisao" class="revisao"></ol>
+      <button type="button" class="botao primario" id="finalizar">Finalizar e enviar no WhatsApp</button>
+      <p id="aviso" class="aviso" role="status"></p>
+      <p class="nota">O rascunho fica salvo neste celular. Dá para fechar e voltar depois.</p>
+    </section>
+  </div>
+  <script src="js/formato.js"></script>
+  <script src="js/jogador.js"></script>
+</body>
+</html>

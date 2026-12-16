@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4d38">
+  <title>Efetivar apostas · Bolão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@420;550;650;750&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+  <div class="moldura">
+    <header class="topo">
+      <div>
+        <p class="marca">Organização</p>
+        <h1>Efetivar apostas</h1>
+        <p class="lede">Cole as mensagens do WhatsApp, marque o que já foi registrado na lotérica e copie o arquivo final.</p>
+      </div>
+      <nav class="nav-admin">
+        <a href="../">Jogador</a>
+        <a href="../resultado/">Resultado</a>
+      </nav>
+    </header>
+
+    <section class="cartao" id="painel-cola">
+      <label class="campo">Mensagens recebidas
+        <textarea id="cola" class="cola" spellcheck="false" placeholder="JOGADOR: Maria Silva&#10;01 | 04 09 15 22 33 58&#10;02 | 01 07 18 29 41 55"></textarea>
+      </label>
+      <button type="button" class="botao primario" id="ler">Ler e guardar</button>
+      <p class="nota">Pode colar várias mensagens juntas. Na próxima visita esta lista continua aqui, neste navegador.</p>
+    </section>
+
+    <div id="erros"></div>
+
+    <section class="cartao" id="painel-lista" hidden>
+      <div class="linha-botoes">
+        <h2>Jogos</h2>
+        <span id="contagem" class="pill espera"></span>
+      </div>
+      <div id="lista"></div>
+      <div class="linha-botoes" style="margin-top:16px">
+        <button type="button" class="botao miudo" id="mostrar-cola">Colar de novo</button>
+        <button type="button" class="botao miudo perigo" id="limpar">Apagar memória</button>
+      </div>
+    </section>
+
+    <section class="cartao" id="painel-final" hidden>
+      <h2>Arquivo final</h2>
+      <p class="nota">Entram só os jogos marcados. Este é o texto que vai para a página de resultado.</p>
+      <textarea id="final" class="cola" readonly spellcheck="false"></textarea>
+      <div class="acoes">
+        <button type="button" class="botao" id="copiar">Copiar arquivo</button>
+        <button type="button" class="botao" id="baixar">Baixar .txt</button>
+      </div>
+      <p id="aviso" class="aviso" role="status"></p>
+    </section>
+  </div>
+  <script src="../js/formato.js"></script>
+  <script src="../js/fazer.js"></script>
+</body>
+</html>
