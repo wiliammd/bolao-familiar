@@ -166,11 +166,9 @@
   }
 
   function irPara(indice) {
-    var chegouNoDez = atual !== indice && indice === Bolao.JOGOS - 1;
     atual = indice;
     salvar();
     desenhar();
-    if (chegouNoDez && !nomePronto(nome)) abrirEnvio();
   }
 
   function avisarTroca(jogoFeito) {
@@ -183,10 +181,9 @@
   }
 
   function seguirSeCompletou(indice, antesTinhaSeis) {
-    if (antesTinhaSeis || jogos[indice].length !== 6) return false;
+    if (antesTinhaSeis || jogos[indice].length !== 6) return;
     if (indice < Bolao.JOGOS - 1) atual = indice + 1;
     avisarTroca(indice + 1);
-    return atual === Bolao.JOGOS - 1 && indice !== atual;
   }
 
   function depoisDeJogo(antesProntos) {
@@ -211,11 +208,10 @@
       avisoJogo.textContent = "";
       avisoJogo.classList.remove("erro");
     }
-    var foiParaDez = seguirSeCompletou(indice, antesTinhaSeis);
+    seguirSeCompletou(indice, antesTinhaSeis);
     salvar();
     desenhar();
     depoisDeJogo(antesProntos);
-    if (foiParaDez && !nomePronto(nome)) abrirEnvio();
   }
 
   elNome.addEventListener("input", function () {
@@ -237,11 +233,10 @@
     var antesTinhaSeis = jogos[indice].length === 6;
     jogos[indice] = Bolao.jogoAleatorio();
     aviso("");
-    var foiParaDez = seguirSeCompletou(indice, antesTinhaSeis);
+    seguirSeCompletou(indice, antesTinhaSeis);
     salvar();
     desenhar();
     depoisDeJogo(antesProntos);
-    if (foiParaDez && !nomePronto(nome)) abrirEnvio();
   });
 
   btnLimpar.addEventListener("click", function () {
