@@ -128,7 +128,7 @@ textarea.cola {
   line-height: 1.5;
 }
 label.campo input:focus, textarea.cola:focus { border-color: var(--green-2); }
-#nome.falta { border-color: var(--danger); background: #fff6f4; }
+#nome.falta, #nome-modal.falta { border-color: var(--danger); background: #fff6f4; }
 
 .passos {
   display: grid;

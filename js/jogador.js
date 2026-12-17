@@ -23,7 +23,8 @@
   var avisoPixEnvio = document.getElementById("pix-aviso-envio");
   var dialogEnvio = document.getElementById("envio");
   var avisoNome = document.getElementById("nome-aviso");
-  var aguardandoNome = false;
+  var elNomeModal = document.getElementById("nome-modal");
+  var avisoNomeModal = document.getElementById("nome-aviso-modal");
   var checagem = false;
   var PIX = "18997606921";
 
@@ -142,18 +143,29 @@
     return jogos.every(function (jogo) { return jogo.length === 6; });
   }
 
-  function pedirNome() {
-    aguardandoNome = true;
-    elNome.classList.add("falta");
-    avisoNome.textContent = "Coloque seu nome para enviar os jogos.";
-    elNome.focus();
-    elNome.scrollIntoView({ behavior: "smooth", block: "center" });
+  function nomePronto(valor) {
+    var texto = String(valor || "").trim();
+    return texto.length >= 3 && /[A-Za-zÀ-ÿ]/.test(texto);
+  }
+
+  function guardarNome(valor) {
+    nome = String(valor || "");
+    elNome.value = nome;
+    if (nome.trim()) {
+      elNome.classList.remove("falta");
+      avisoNome.textContent = "";
+    }
+    salvar();
   }
 
   function abrirEnvio() {
-    if (dialogEnvio.open) return;
+    elNomeModal.value = nome.trim();
+    avisoNomeModal.textContent = "";
     avisoPixEnvio.textContent = "";
-    dialogEnvio.showModal();
+    if (!dialogEnvio.open) dialogEnvio.showModal();
+    if (!nomePronto(elNomeModal.value)) {
+      setTimeout(function () { elNomeModal.focus(); }, 0);
+    }
   }
 
   function avisarTroca(jogoFeito) {
@@ -173,10 +185,6 @@
 
   function depoisDeJogo(antesProntos) {
     if (antesProntos || !jogosProntos()) return;
-    if (!nome.trim()) {
-      pedirNome();
-      return;
-    }
     abrirEnvio();
   }
 
@@ -209,10 +217,6 @@
     if (nome.trim()) {
       elNome.classList.remove("falta");
       avisoNome.textContent = "";
-      if (aguardandoNome && jogosProntos()) {
-        aguardandoNome = false;
-        abrirEnvio();
-      }
     } else {
       avisoNome.textContent = "Sem o nome não dá para saber de quem são os jogos.";
     }
@@ -248,7 +252,6 @@
   function explicarFalhas() {
     var textos = [];
     var primeiroJogo = -1;
-    if (!nome.trim()) textos.push("Falta o seu nome.");
     var faltam = [];
     jogos.forEach(function (jogo, i) {
       if (jogo.length === 6) return;
@@ -303,18 +306,12 @@
       checagem = true;
       var texto = falhas.textos.join(" ");
       aviso(texto);
-      if (!nome.trim()) {
-        pedirNome();
-        avisoNome.textContent = texto;
-      } else if (falhas.primeiroJogo >= 0) {
-        atual = falhas.primeiroJogo;
-        avisoJogo.classList.add("erro");
-        avisoJogo.textContent = texto;
-      }
+      atual = falhas.primeiroJogo;
+      avisoJogo.classList.add("erro");
+      avisoJogo.textContent = texto;
       salvar();
       desenhar();
-      if (!nome.trim()) elNome.scrollIntoView({ behavior: "smooth", block: "center" });
-      else document.getElementById("titulo-jogo").scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("titulo-jogo").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     checagem = false;
@@ -326,7 +323,20 @@
     dialogEnvio.close();
   });
 
+  elNomeModal.addEventListener("input", function () {
+    avisoNomeModal.textContent = "";
+    guardarNome(elNomeModal.value);
+  });
+
   document.getElementById("enviar-whats").addEventListener("click", function () {
+    if (!nomePronto(elNomeModal.value)) {
+      avisoNomeModal.textContent = "Escreva seu nome completo antes de enviar.";
+      elNomeModal.classList.add("falta");
+      elNomeModal.focus();
+      return;
+    }
+    elNomeModal.classList.remove("falta");
+    guardarNome(elNomeModal.value.trim());
     var texto = Bolao.formatJogador(nome.trim(), jogos);
     var url = Bolao.linkWhatsApp(texto);
     window.__ultimoTexto = texto;
