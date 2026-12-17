@@ -75,9 +75,7 @@
       b.textContent = String(i + 1);
       b.setAttribute("aria-label", "Jogo " + (i + 1));
       b.addEventListener("click", function () {
-        atual = i;
-        salvar();
-        desenhar();
+        irPara(i);
       });
       elPassos.appendChild(b);
     });
@@ -127,9 +125,7 @@
       b.appendChild(etiqueta);
       b.appendChild(nums);
       b.addEventListener("click", function () {
-        atual = i;
-        salvar();
-        desenhar();
+        irPara(i);
         document.getElementById("titulo-jogo").scrollIntoView({ behavior: "smooth", block: "center" });
       });
       li.appendChild(b);
@@ -160,12 +156,21 @@
 
   function abrirEnvio() {
     elNomeModal.value = nome.trim();
-    avisoNomeModal.textContent = "";
+    avisoNomeModal.textContent = nomePronto(nome) ? "" : "Escreva seu nome completo.";
     avisoPixEnvio.textContent = "";
+    document.getElementById("envio-marca").textContent = nomePronto(nome) ? "Para enviar os jogos" : "Qual é o seu nome?";
     if (!dialogEnvio.open) dialogEnvio.showModal();
     if (!nomePronto(elNomeModal.value)) {
       setTimeout(function () { elNomeModal.focus(); }, 0);
     }
+  }
+
+  function irPara(indice) {
+    var chegouNoDez = atual !== indice && indice === Bolao.JOGOS - 1;
+    atual = indice;
+    salvar();
+    desenhar();
+    if (chegouNoDez && !nomePronto(nome)) abrirEnvio();
   }
 
   function avisarTroca(jogoFeito) {
@@ -178,9 +183,10 @@
   }
 
   function seguirSeCompletou(indice, antesTinhaSeis) {
-    if (antesTinhaSeis || jogos[indice].length !== 6) return;
+    if (antesTinhaSeis || jogos[indice].length !== 6) return false;
     if (indice < Bolao.JOGOS - 1) atual = indice + 1;
     avisarTroca(indice + 1);
+    return atual === Bolao.JOGOS - 1 && indice !== atual;
   }
 
   function depoisDeJogo(antesProntos) {
@@ -205,10 +211,11 @@
       avisoJogo.textContent = "";
       avisoJogo.classList.remove("erro");
     }
-    seguirSeCompletou(indice, antesTinhaSeis);
+    var foiParaDez = seguirSeCompletou(indice, antesTinhaSeis);
     salvar();
     desenhar();
     depoisDeJogo(antesProntos);
+    if (foiParaDez && !nomePronto(nome)) abrirEnvio();
   }
 
   elNome.addEventListener("input", function () {
@@ -230,10 +237,11 @@
     var antesTinhaSeis = jogos[indice].length === 6;
     jogos[indice] = Bolao.jogoAleatorio();
     aviso("");
-    seguirSeCompletou(indice, antesTinhaSeis);
+    var foiParaDez = seguirSeCompletou(indice, antesTinhaSeis);
     salvar();
     desenhar();
     depoisDeJogo(antesProntos);
+    if (foiParaDez && !nomePronto(nome)) abrirEnvio();
   });
 
   btnLimpar.addEventListener("click", function () {
@@ -244,9 +252,7 @@
   });
 
   btnAnterior.addEventListener("click", function () {
-    if (atual > 0) atual -= 1;
-    salvar();
-    desenhar();
+    if (atual > 0) irPara(atual - 1);
   });
 
   function explicarFalhas() {
@@ -267,9 +273,7 @@
   }
 
   btnProximo.addEventListener("click", function () {
-    if (atual < Bolao.JOGOS - 1) atual += 1;
-    salvar();
-    desenhar();
+    if (atual < Bolao.JOGOS - 1) irPara(atual + 1);
   });
 
   function copiarPix(destino) {
@@ -337,6 +341,10 @@
     }
     elNomeModal.classList.remove("falta");
     guardarNome(elNomeModal.value.trim());
+    if (!jogosProntos()) {
+      avisoNomeModal.textContent = "Nome anotado. Termine os 10 jogos antes de enviar.";
+      return;
+    }
     var texto = Bolao.formatJogador(nome.trim(), jogos);
     var url = Bolao.linkWhatsApp(texto);
     window.__ultimoTexto = texto;
