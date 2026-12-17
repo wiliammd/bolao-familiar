@@ -11,6 +11,14 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+  <details class="menu-telas">
+    <summary aria-label="Trocar de tela">···</summary>
+    <nav>
+      <a href="./" aria-current="page">Jogador</a>
+      <a href="fazerapostas/">Efetivar</a>
+      <a href="resultado/">Resultado</a>
+    </nav>
+  </details>
   <div class="moldura">
     <header class="topo">
       <div>
@@ -19,6 +27,19 @@
         <p class="lede">Marque 10 jogos de 6 dezenas. No final, o texto abre no WhatsApp pronto para enviar.</p>
       </div>
     </header>
+
+    <section class="cartao pix">
+      <div class="linha-botoes">
+        <div>
+          <p class="marca">Chave PIX</p>
+          <p id="pix-chave" class="pix-chave">18997606921</p>
+          <p class="pix-dono">Wiliam Menezes D'Epiro</p>
+          <p class="nota">Banco do Brasil</p>
+        </div>
+        <button type="button" class="botao" id="copiar-pix">Copiar</button>
+      </div>
+      <p id="pix-aviso" class="nota" role="status"></p>
+    </section>
 
     <section class="cartao">
       <label class="campo">Seu nome
@@ -47,11 +68,22 @@
     <section class="cartao">
       <h2>Seus 10 jogos</h2>
       <ol id="revisao" class="revisao"></ol>
-      <button type="button" class="botao primario" id="finalizar">Finalizar e enviar no WhatsApp</button>
+      <button type="button" class="botao primario" id="finalizar">Finalizar</button>
       <p id="aviso" class="aviso" role="status"></p>
       <p class="nota">O rascunho fica salvo neste celular. Dá para fechar e voltar depois.</p>
     </section>
   </div>
+
+  <dialog id="envio">
+    <p class="marca">Para enviar os jogos</p>
+    <h2>Chave PIX</h2>
+    <p class="pix-chave">18997606921</p>
+    <p class="nota">Copie a chave, faça o PIX e em seguida envie os 10 jogos.</p>
+    <button type="button" class="botao" id="copiar-pix-envio">Copiar chave</button>
+    <p id="pix-aviso-envio" class="nota" role="status"></p>
+    <button type="button" class="botao primario" id="enviar-whats">Enviar jogos no WhatsApp</button>
+    <button type="button" class="botao" id="fechar-envio">Voltar e revisar</button>
+  </dialog>
   <script src="js/formato.js"></script>
   <script src="js/jogador.js"></script>
 </body>

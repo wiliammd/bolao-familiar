@@ -16,6 +16,12 @@
   var btnAnterior = document.getElementById("anterior");
   var btnProximo = document.getElementById("proximo");
   var btnFinalizar = document.getElementById("finalizar");
+  var btnPix = document.getElementById("copiar-pix");
+  var avisoPix = document.getElementById("pix-aviso");
+  var btnPixEnvio = document.getElementById("copiar-pix-envio");
+  var avisoPixEnvio = document.getElementById("pix-aviso-envio");
+  var dialogEnvio = document.getElementById("envio");
+  var PIX = "18997606921";
 
   function carregar() {
     try {
@@ -180,12 +186,49 @@
     desenhar();
   });
 
+  function copiarPix(destino) {
+    var pronto = function () { destino.textContent = "Chave PIX copiada."; };
+    var falhou = function () { destino.textContent = "Não copiou. A chave é " + PIX + "."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PIX).then(pronto).catch(function () {
+        copiarPixManual() ? pronto() : falhou();
+      });
+    } else if (!copiarPixManual()) falhou();
+    else pronto();
+  }
+
+  btnPix.addEventListener("click", function () { copiarPix(avisoPix); });
+  btnPixEnvio.addEventListener("click", function () { copiarPix(avisoPixEnvio); });
+
+  function copiarPixManual() {
+    var campo = document.createElement("textarea");
+    campo.value = PIX;
+    campo.setAttribute("readonly", "");
+    campo.style.position = "fixed";
+    campo.style.left = "-9999px";
+    document.body.appendChild(campo);
+    campo.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(campo);
+    return ok;
+  }
+
   btnFinalizar.addEventListener("click", function () {
     var faltam = incompletos();
     if (faltam.length) {
       aviso("Complete o nome e os 10 jogos antes de enviar.");
       return;
     }
+    avisoPixEnvio.textContent = "";
+    dialogEnvio.showModal();
+  });
+
+  document.getElementById("fechar-envio").addEventListener("click", function () {
+    dialogEnvio.close();
+  });
+
+  document.getElementById("enviar-whats").addEventListener("click", function () {
     var texto = Bolao.formatJogador(nome.trim(), jogos);
     var url = Bolao.linkWhatsApp(texto);
     window.__ultimoTexto = texto;

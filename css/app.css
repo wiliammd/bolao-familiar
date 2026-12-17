@@ -61,7 +61,44 @@ h1 {
   margin: 6px 0 8px;
 }
 .lede { margin: 0; color: var(--muted); max-width: 46ch; }
-.nav-admin { display: flex; gap: 14px; font-size: 0.92rem; white-space: nowrap; }
+.menu-telas { position: fixed; top: 14px; right: 14px; z-index: 5; }
+.menu-telas summary {
+  list-style: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.94);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  box-shadow: var(--shadow);
+}
+.menu-telas summary::-webkit-details-marker { display: none; }
+.menu-telas nav {
+  position: absolute;
+  right: 0;
+  margin-top: 8px;
+  min-width: 190px;
+  padding: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.menu-telas a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 650;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.menu-telas a[aria-current="page"] { background: #efe7d8; }
 
 .cartao {
   background: var(--card);
@@ -109,6 +146,26 @@ label.campo input:focus, textarea.cola:focus { border-color: var(--green-2); }
 .passo.ok { background: var(--green); color: white; }
 .passo.atual { box-shadow: inset 0 0 0 2px var(--gold); }
 
+#envio {
+  width: min(440px, calc(100% - 28px));
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+#envio::backdrop { background: rgba(23, 38, 31, 0.46); }
+#envio .botao { width: 100%; margin-top: 10px; }
+#envio .primario { margin-top: 16px; }
+.pix-chave {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+}
+.pix-dono { margin: 4px 0 0; font-weight: 700; }
+.pix .nota { min-height: 1.2em; }
 .botoes-jogo { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .cartela-head, .acoes, .linha-botoes, .jogador-head {
   display: flex;
