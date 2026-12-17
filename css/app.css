@@ -128,6 +128,7 @@ textarea.cola {
   line-height: 1.5;
 }
 label.campo input:focus, textarea.cola:focus { border-color: var(--green-2); }
+#nome.falta { border-color: var(--danger); background: #fff6f4; }
 
 .passos {
   display: grid;
@@ -145,6 +146,7 @@ label.campo input:focus, textarea.cola:focus { border-color: var(--green-2); }
 }
 .passo.ok { background: var(--green); color: white; }
 .passo.atual { box-shadow: inset 0 0 0 2px var(--gold); }
+.passo.falta { box-shadow: inset 0 0 0 2px var(--danger); }
 
 #envio {
   width: min(440px, calc(100% - 28px));
@@ -165,6 +167,7 @@ label.campo input:focus, textarea.cola:focus { border-color: var(--green-2); }
   letter-spacing: 0.04em;
 }
 .pix-dono { margin: 4px 0 0; font-weight: 700; }
+.pix-valor { margin: 8px 0 0; font-weight: 700; color: var(--green); }
 .pix .nota { min-height: 1.2em; }
 .botoes-jogo { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .cartela-head, .acoes, .linha-botoes, .jogador-head {
@@ -174,6 +177,14 @@ label.campo input:focus, textarea.cola:focus { border-color: var(--green-2); }
   gap: 10px;
 }
 h2 { font-family: var(--serif); font-size: 1.7rem; margin: 0; font-weight: 560; }
+.aviso-jogo {
+  min-height: 1.3em;
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+  font-weight: 750;
+  color: var(--green);
+}
+.aviso-jogo.erro { color: var(--danger); }
 
 .escolhidas {
   display: grid;
@@ -244,7 +255,8 @@ h2 { font-family: var(--serif); font-size: 1.7rem; margin: 0; font-weight: 560; 
 .botao.perigo { color: var(--danger); border-color: #efd0d0; background: #fff; }
 .botao.miudo { padding: 8px 12px; font-size: 0.85rem; }
 
-.aviso { min-height: 1.3em; color: var(--danger); font-weight: 600; }
+.aviso { min-height: 1.3em; color: var(--danger); font-weight: 700; font-size: 1.15rem; line-height: 1.4; }
+.revisao button.falta { color: var(--danger); }
 .aviso.ok { color: var(--ok); }
 .nota { color: var(--muted); margin: 8px 0 0; font-size: 0.92rem; }
 

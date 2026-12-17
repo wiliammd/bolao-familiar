@@ -11,6 +11,7 @@
   var elGrade = document.getElementById("grade");
   var elRevisao = document.getElementById("revisao");
   var elAviso = document.getElementById("aviso");
+  var avisoJogo = document.getElementById("aviso-jogo");
   var btnAleatorio = document.getElementById("aleatorio");
   var btnLimpar = document.getElementById("limpar-jogo");
   var btnAnterior = document.getElementById("anterior");
@@ -21,6 +22,9 @@
   var btnPixEnvio = document.getElementById("copiar-pix-envio");
   var avisoPixEnvio = document.getElementById("pix-aviso-envio");
   var dialogEnvio = document.getElementById("envio");
+  var avisoNome = document.getElementById("nome-aviso");
+  var aguardandoNome = false;
+  var checagem = false;
   var PIX = "18997606921";
 
   function carregar() {
@@ -66,7 +70,7 @@
     jogos.forEach(function (jogo, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "passo" + (jogo.length === 6 ? " ok" : "") + (i === atual ? " atual" : "");
+      b.className = "passo" + (jogo.length === 6 ? " ok" : "") + (i === atual ? " atual" : "") + (checagem && jogo.length !== 6 ? " falta" : "");
       b.textContent = String(i + 1);
       b.setAttribute("aria-label", "Jogo " + (i + 1));
       b.addEventListener("click", function () {
@@ -117,6 +121,7 @@
       etiqueta.textContent = "Jogo " + Bolao.pad(i + 1);
       var nums = document.createElement("span");
       nums.className = "nums" + (jogo.length === 6 ? "" : " vazio");
+      if (checagem && jogo.length !== 6) b.className = "falta";
       nums.textContent = jogo.length === 6 ? jogo.map(Bolao.pad).join("  ") : "incompleto";
       b.appendChild(etiqueta);
       b.appendChild(nums);
@@ -130,36 +135,101 @@
       elRevisao.appendChild(li);
     });
 
-    var faltam = incompletos();
-    btnFinalizar.disabled = faltam.length > 0;
+    if (nome.trim()) avisoNome.textContent = "";
+  }
+
+  function jogosProntos() {
+    return jogos.every(function (jogo) { return jogo.length === 6; });
+  }
+
+  function pedirNome() {
+    aguardandoNome = true;
+    elNome.classList.add("falta");
+    avisoNome.textContent = "Coloque seu nome para enviar os jogos.";
+    elNome.focus();
+    elNome.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function abrirEnvio() {
+    if (dialogEnvio.open) return;
+    avisoPixEnvio.textContent = "";
+    dialogEnvio.showModal();
+  }
+
+  function avisarTroca(jogoFeito) {
+    avisoJogo.classList.remove("erro");
+    if (jogoFeito >= Bolao.JOGOS) {
+      avisoJogo.textContent = "";
+      return;
+    }
+    avisoJogo.textContent = "Jogo " + jogoFeito + " preenchido. Agora preencha o jogo " + (jogoFeito + 1) + ".";
+  }
+
+  function seguirSeCompletou(indice, antesTinhaSeis) {
+    if (antesTinhaSeis || jogos[indice].length !== 6) return;
+    if (indice < Bolao.JOGOS - 1) atual = indice + 1;
+    avisarTroca(indice + 1);
+  }
+
+  function depoisDeJogo(antesProntos) {
+    if (antesProntos || !jogosProntos()) return;
+    if (!nome.trim()) {
+      pedirNome();
+      return;
+    }
+    abrirEnvio();
   }
 
   function alternar(num) {
-    var jogo = jogos[atual].slice();
+    var antesProntos = jogosProntos();
+    var indice = atual;
+    var antesTinhaSeis = jogos[indice].length === 6;
+    var jogo = jogos[indice].slice();
     var i = jogo.indexOf(num);
     if (i >= 0) jogo.splice(i, 1);
     else if (jogo.length >= 6) {
       aviso("Este jogo já tem 6 dezenas. Toque numa marcada para trocar.");
       return;
     } else jogo.push(num);
-    jogos[atual] = Bolao.ordenar(jogo);
+    jogos[indice] = Bolao.ordenar(jogo);
     aviso("");
+    if (i >= 0) {
+      avisoJogo.textContent = "";
+      avisoJogo.classList.remove("erro");
+    }
+    seguirSeCompletou(indice, antesTinhaSeis);
     salvar();
     desenhar();
+    depoisDeJogo(antesProntos);
   }
 
   elNome.addEventListener("input", function () {
     nome = elNome.value;
     aviso("");
+    if (nome.trim()) {
+      elNome.classList.remove("falta");
+      avisoNome.textContent = "";
+      if (aguardandoNome && jogosProntos()) {
+        aguardandoNome = false;
+        abrirEnvio();
+      }
+    } else {
+      avisoNome.textContent = "Sem o nome não dá para saber de quem são os jogos.";
+    }
     salvar();
     desenhar();
   });
 
   btnAleatorio.addEventListener("click", function () {
-    jogos[atual] = Bolao.jogoAleatorio();
+    var antesProntos = jogosProntos();
+    var indice = atual;
+    var antesTinhaSeis = jogos[indice].length === 6;
+    jogos[indice] = Bolao.jogoAleatorio();
     aviso("");
+    seguirSeCompletou(indice, antesTinhaSeis);
     salvar();
     desenhar();
+    depoisDeJogo(antesProntos);
   });
 
   btnLimpar.addEventListener("click", function () {
@@ -175,13 +245,26 @@
     desenhar();
   });
 
-  btnProximo.addEventListener("click", function () {
-    if (jogos[atual].length < 6) {
-      aviso("Faltam dezenas neste jogo.");
-      return;
+  function explicarFalhas() {
+    var textos = [];
+    var primeiroJogo = -1;
+    if (!nome.trim()) textos.push("Falta o seu nome.");
+    var faltam = [];
+    jogos.forEach(function (jogo, i) {
+      if (jogo.length === 6) return;
+      faltam.push(i + 1);
+      if (primeiroJogo < 0) primeiroJogo = i;
+    });
+    if (faltam.length === 1) {
+      textos.push("O jogo " + faltam[0] + " está incompleto. Marque 6 dezenas.");
+    } else if (faltam.length > 1) {
+      textos.push("Estes jogos estão incompletos: " + faltam.join(", ") + ". Cada um precisa de 6 dezenas.");
     }
+    return { textos: textos, primeiroJogo: primeiroJogo };
+  }
+
+  btnProximo.addEventListener("click", function () {
     if (atual < Bolao.JOGOS - 1) atual += 1;
-    aviso("");
     salvar();
     desenhar();
   });
@@ -215,13 +298,28 @@
   }
 
   btnFinalizar.addEventListener("click", function () {
-    var faltam = incompletos();
-    if (faltam.length) {
-      aviso("Complete o nome e os 10 jogos antes de enviar.");
+    var falhas = explicarFalhas();
+    if (falhas.textos.length) {
+      checagem = true;
+      var texto = falhas.textos.join(" ");
+      aviso(texto);
+      if (!nome.trim()) {
+        pedirNome();
+        avisoNome.textContent = texto;
+      } else if (falhas.primeiroJogo >= 0) {
+        atual = falhas.primeiroJogo;
+        avisoJogo.classList.add("erro");
+        avisoJogo.textContent = texto;
+      }
+      salvar();
+      desenhar();
+      if (!nome.trim()) elNome.scrollIntoView({ behavior: "smooth", block: "center" });
+      else document.getElementById("titulo-jogo").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    avisoPixEnvio.textContent = "";
-    dialogEnvio.showModal();
+    checagem = false;
+    aviso("");
+    abrirEnvio();
   });
 
   document.getElementById("fechar-envio").addEventListener("click", function () {

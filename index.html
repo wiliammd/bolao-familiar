@@ -35,6 +35,7 @@
           <p id="pix-chave" class="pix-chave">18997606921</p>
           <p class="pix-dono">Wiliam Menezes D'Epiro</p>
           <p class="nota">Banco do Brasil</p>
+          <p class="pix-valor">R$ 60 por pessoa. São 10 jogos de R$ 6.</p>
         </div>
         <button type="button" class="botao" id="copiar-pix">Copiar</button>
       </div>
@@ -42,15 +43,19 @@
     </section>
 
     <section class="cartao">
-      <label class="campo">Seu nome
-        <input id="nome" autocomplete="name" maxlength="60" placeholder="Como você quer aparecer no bolão">
+      <label class="campo" for="nome">Seu nome
+        <input id="nome" autocomplete="name" maxlength="60" required placeholder="Como você quer aparecer no bolão">
       </label>
+      <p id="nome-aviso" class="aviso">Sem o nome não dá para saber de quem são os jogos.</p>
       <div id="passos" class="passos"></div>
     </section>
 
     <section class="cartao">
       <div class="cartela-head">
-        <h2 id="titulo-jogo">Jogo 01</h2>
+        <div>
+          <h2 id="titulo-jogo">Jogo 01</h2>
+          <p id="aviso-jogo" class="aviso-jogo" role="status"></p>
+        </div>
         <div class="botoes-jogo">
           <button type="button" class="botao miudo" id="aleatorio">Aposta aleatória</button>
           <button type="button" class="botao miudo" id="limpar-jogo">Limpar jogo</button>
@@ -78,6 +83,7 @@
     <p class="marca">Para enviar os jogos</p>
     <h2>Chave PIX</h2>
     <p class="pix-chave">18997606921</p>
+    <p class="pix-valor">R$ 60 por pessoa. São 10 jogos de R$ 6.</p>
     <p class="nota">Copie a chave, faça o PIX e em seguida envie os 10 jogos.</p>
     <button type="button" class="botao" id="copiar-pix-envio">Copiar chave</button>
     <p id="pix-aviso-envio" class="nota" role="status"></p>
