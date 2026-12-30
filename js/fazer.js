@@ -70,6 +70,7 @@
     painelFinal.hidden = !tem;
     if (!tem) painelCola.hidden = false;
     lista.innerHTML = "";
+    var linha = 0;
     estado.jogadores.forEach(function (p, pi) {
       var box = document.createElement("article");
       box.className = "jogador";
@@ -98,7 +99,8 @@
 
       p.jogos.forEach(function (j, ji) {
         var row = document.createElement("label");
-        row.className = "jogo-linha" + (j.feito ? " feito" : "");
+        row.className = "jogo-linha" + (j.feito ? " feito" : "") + (linha % 2 ? " tom-b" : " tom-a");
+        linha += 1;
         var check = document.createElement("input");
         check.type = "checkbox";
         check.checked = !!j.feito;

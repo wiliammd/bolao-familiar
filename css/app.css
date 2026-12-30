@@ -304,9 +304,11 @@ h2 { font-family: var(--serif); font-size: 1.7rem; margin: 0; font-weight: 560; 
   height: 36px;
   font-size: 0.86rem;
 }
+.jogo-linha.tom-a .bola { background: var(--green); color: white; }
+.jogo-linha.tom-b .bola { background: #1f6f86; color: white; }
 .feito .nums { color: var(--muted); }
 .feito .indice-aposta { color: #c4a36a; }
-.feito .bola { background: #efe7d8; color: var(--muted); }
+.jogo-linha.feito .bola { background: #efe7d8; color: var(--muted); }
 
 .faixa {
   display: flex;
