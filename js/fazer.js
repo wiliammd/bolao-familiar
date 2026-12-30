@@ -108,10 +108,17 @@
           desenhar();
         });
         var idx = document.createElement("span");
+        idx.className = "indice-aposta";
         idx.textContent = Bolao.pad(j.indice);
+        idx.setAttribute("aria-label", "Aposta " + Bolao.pad(j.indice));
         var nums = document.createElement("span");
         nums.className = "nums";
-        nums.textContent = j.numeros.map(Bolao.pad).join("  ");
+        j.numeros.forEach(function (n) {
+          var bola = document.createElement("span");
+          bola.className = "bola";
+          bola.textContent = Bolao.pad(n);
+          nums.appendChild(bola);
+        });
         row.appendChild(check);
         row.appendChild(idx);
         row.appendChild(nums);

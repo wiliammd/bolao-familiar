@@ -282,12 +282,31 @@ h2 { font-family: var(--serif); font-size: 1.7rem; margin: 0; font-weight: 560; 
   grid-template-columns: auto auto 1fr;
   gap: 10px;
   align-items: center;
-  padding: 8px 0;
+  padding: 10px 0;
   border-top: 1px solid var(--line);
 }
 .jogo-linha input { width: 18px; height: 18px; accent-color: var(--green); }
+.indice-aposta {
+  color: var(--gold);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  min-width: 1.6em;
+}
 .nums { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.jogo-linha .nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  letter-spacing: 0;
+}
+.jogo-linha .bola {
+  width: 36px;
+  height: 36px;
+  font-size: 0.86rem;
+}
 .feito .nums { color: var(--muted); }
+.feito .indice-aposta { color: #c4a36a; }
+.feito .bola { background: #efe7d8; color: var(--muted); }
 
 .faixa {
   display: flex;
