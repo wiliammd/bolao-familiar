@@ -24,11 +24,11 @@
       <div>
         <p class="marca">Depois do sorteio</p>
         <h1>Resultado</h1>
-        <p class="lede">Cole o arquivo final uma vez. A página busca a Mega da Virada e mostra quem chegou mais perto.</p>
+        <p class="lede">Os jogos do bolão já estão nesta página. Abra o link e confira os acertos da Mega da Virada.</p>
       </div>
     </header>
 
-    <section class="cartao" id="painel-cola">
+    <section class="cartao" id="painel-cola" hidden>
       <label class="campo">Arquivo final
         <textarea id="cola" class="cola" spellcheck="false" placeholder="Cole aqui o arquivo gerado em Efetivar apostas"></textarea>
       </label>
@@ -48,7 +48,7 @@
 
     <section class="cartao" id="painel-simular">
       <h2>Simular</h2>
-      <p class="nota">Enquanto o sorteio não sai, dá para testar com 6 dezenas. Isso não entra no ranking oficial.</p>
+      <p class="nota">Dá para testar outras 6 dezenas. Isso não entra no ranking oficial.</p>
       <label class="campo">Seis dezenas
         <input id="simulacao" inputmode="numeric" placeholder="04 09 15 22 33 58">
       </label>
@@ -59,13 +59,13 @@
     <section class="cartao" id="painel-rank" hidden>
       <div class="linha-botoes">
         <h2 id="titulo-rank">Ranking</h2>
-        <button type="button" class="botao miudo" id="trocar">Trocar arquivo</button>
       </div>
       <div id="resumo" class="faixa"></div>
       <div id="ranking" class="ranking"></div>
     </section>
   </div>
   <script src="../js/formato.js"></script>
+  <script src="../js/apostas.js"></script>
   <script src="../js/resultado.js"></script>
 </body>
 </html>

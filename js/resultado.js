@@ -16,8 +16,20 @@
   var tituloRank = document.getElementById("titulo-rank");
   var avisoSim = document.getElementById("aviso-sim");
 
+  function sorteioFixo() {
+    var fixo = window.BolaoSorteio;
+    if (!fixo || !fixo.dezenas || fixo.dezenas.length !== 6) return null;
+    return {
+      status: "sorteado",
+      concurso: fixo.concurso,
+      data: fixo.data,
+      dezenas: Bolao.ordenar(fixo.dezenas.slice()),
+      premios: []
+    };
+  }
+
   function lerArquivo() {
-    arquivo = localStorage.getItem(CHAVE) || "";
+    arquivo = window.BolaoApostas || localStorage.getItem(CHAVE) || "";
   }
 
   function jogadores() {
@@ -59,7 +71,9 @@
 
   async function buscarVirada() {
     var alvo = Bolao.dataAlvo(new Date());
-    statusEl.textContent = "Consultando o concurso de " + alvo + "…";
+    if (!oficial || oficial.status !== "sorteado") {
+      statusEl.textContent = "Consultando o concurso de " + alvo + "…";
+    }
     var ultimo = await obter();
     if (ultimo.dataApuracao === alvo) return pacote(ultimo, "sorteado");
     if (ultimo.dataProximoConcurso === alvo) {
@@ -147,16 +161,15 @@
     resumo.innerHTML = "";
     if (!pessoas.length) {
       painelRank.hidden = true;
-      painelCola.hidden = false;
       return;
     }
     painelRank.hidden = false;
-    painelCola.hidden = true;
+    if (painelCola) painelCola.hidden = true;
     if (!dezenas || dezenas.length !== 6) {
       tituloRank.textContent = "Ranking";
       var espera = document.createElement("p");
       espera.className = "nota";
-      espera.textContent = "O arquivo já está neste celular. O ranking aparece quando a Mega da Virada sair, ou numa simulação.";
+      espera.textContent = "Os jogos já estão nesta página. O ranking aparece quando a Mega da Virada sair, ou numa simulação.";
       ranking.appendChild(espera);
       return;
     }
@@ -184,16 +197,7 @@
       resumo.appendChild(pill);
     });
 
-    var visiveis = lista.filter(function (p) { return p.melhor >= 1; });
-    if (!visiveis.length) {
-      var vazio = document.createElement("p");
-      vazio.className = "nota";
-      vazio.textContent = "Nenhum jogo acertou pelo menos uma dezena.";
-      ranking.appendChild(vazio);
-      return;
-    }
-
-    visiveis.forEach(function (p, i) {
+    lista.forEach(function (p, i) {
       var det = document.createElement("details");
       det.className = "lugar" + (i === 0 ? " lider" : "");
       if (i === 0) det.open = true;
@@ -221,7 +225,7 @@
 
       var miolo = document.createElement("div");
       miolo.className = "miolo";
-      p.jogos.filter(function (j) { return j.qtd >= 1; }).forEach(function (j) {
+      p.jogos.forEach(function (j) {
         var row = document.createElement("div");
         row.className = "aposta";
         var nums = document.createElement("span");
@@ -244,20 +248,17 @@
     });
   }
 
-  document.getElementById("guardar").addEventListener("click", function () {
-    var lido = Bolao.parse(cola.value);
-    mostrarErros(lido.erros);
-    if (!lido.jogadores.length) return;
-    arquivo = cola.value.trim() + "\n";
-    localStorage.setItem(CHAVE, arquivo);
-    cola.value = "";
-    desenharRanking(oficial && oficial.dezenas, false);
-  });
-
-  document.getElementById("trocar").addEventListener("click", function () {
-    painelCola.hidden = false;
-    cola.value = arquivo;
-  });
+  if (document.getElementById("guardar")) {
+    document.getElementById("guardar").addEventListener("click", function () {
+      var lido = Bolao.parse(cola.value);
+      mostrarErros(lido.erros);
+      if (!lido.jogadores.length) return;
+      arquivo = cola.value.trim() + "\n";
+      localStorage.setItem(CHAVE, arquivo);
+      cola.value = "";
+      desenharRanking(oficial && oficial.dezenas, false);
+    });
+  }
 
   document.getElementById("simular").addEventListener("click", function () {
     var partes = document.getElementById("simulacao").value.trim().split(/[\s,;]+/).filter(Boolean);
@@ -274,7 +275,7 @@
       return;
     }
     if (!jogadores().length) {
-      avisoSim.textContent = "Guarde o arquivo final antes de simular.";
+      avisoSim.textContent = "Os jogos do bolão não carregaram.";
       avisoSim.className = "aviso";
       return;
     }
@@ -289,20 +290,39 @@
   document.getElementById("atualizar").addEventListener("click", consultar);
 
   async function consultar() {
-    try {
-      oficial = await buscarVirada();
+    var fixo = sorteioFixo();
+    if (fixo) {
+      oficial = fixo;
       pintarSorteio();
-      if (oficial.status === "sorteado") desenharRanking(oficial.dezenas, false);
-      else desenharRanking(null, false);
+      desenharRanking(oficial.dezenas, false);
+    }
+    try {
+      var daCaixa = await buscarVirada();
+      if (daCaixa.status === "sorteado" && daCaixa.dezenas && daCaixa.dezenas.length === 6) {
+        oficial = daCaixa;
+        pintarSorteio();
+        desenharRanking(oficial.dezenas, false);
+        return;
+      }
+      if (!fixo) {
+        oficial = daCaixa;
+        pintarSorteio();
+        desenharRanking(null, false);
+      }
     } catch (e) {
-      oficial = { status: "indisponivel" };
-      statusEl.textContent = "Não consegui consultar a Caixa agora. Dá para simular as 6 dezenas abaixo.";
+      if (!fixo) {
+        oficial = { status: "indisponivel" };
+        statusEl.textContent = "Não consegui consultar a Caixa agora. Dá para simular as 6 dezenas abaixo.";
+      }
     }
   }
 
   lerArquivo();
-  if (arquivo && jogadores().length) {
-    painelCola.hidden = true;
+  if (painelCola) painelCola.hidden = true;
+  if (sorteioFixo()) {
+    oficial = sorteioFixo();
+    pintarSorteio();
+    desenharRanking(oficial.dezenas, false);
   }
   consultar();
 })();
